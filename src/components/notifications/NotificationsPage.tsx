@@ -94,7 +94,7 @@ export default function NotificationsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl px-2 py-4 sm:px-4 sm:py-6">
+    <div className="mx-auto w-full max-w-4xl px-2 py-4 sm:px-4 sm:py-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 sm:mb-6">
         <div className="flex items-center gap-2 sm:gap-3">
           <Bell className="size-5 text-gray-700 sm:size-6 dark:text-gray-300" />
