@@ -1,17 +1,13 @@
 import { Bell } from "lucide-react";
 import { usePath } from "raviger";
 
-import { useNotificationClickNavigation } from "@/hooks/useNotificationClickNavigation";
-
 import { useUnreadCount } from "@/api/useNotifications";
 
 /**
  * Bell icon for the nav item that shows a `*` indicator
- * whenever there are unread notifications. It is mounted in the nav for the
- * whole session, so it also handles notification click deep-linking.
+ * whenever there are unread notifications.
  */
 export default function NotificationBellIcon() {
-  useNotificationClickNavigation();
   const path = usePath();
   const facilityId = path?.match(/\/facility\/([^/]+)/)?.[1];
 
