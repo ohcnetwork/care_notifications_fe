@@ -1,5 +1,4 @@
 import { Bell } from "lucide-react";
-import { lazy } from "react";
 
 import NotificationBellIcon from "./components/notifications/NotificationBellIcon";
 import { registerBuiltinNotificationHandlers } from "./lib/builtinNotificationHandlers";
@@ -14,12 +13,7 @@ const manifest = {
   plugin: "care-notifications-fe",
   routes,
   extends: [],
-  components: {
-    // Mounted by care_fe once, inside the router, on every page.
-    GlobalMount: lazy(
-      () => import("./components/notifications/NotificationClickListener"),
-    ),
-  },
+  components: {},
   navItems: [
     {
       name: "Notifications",

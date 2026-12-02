@@ -31,6 +31,7 @@
   "not_supported_in_browser": "Not supported in this browser.",
   "notification_settings": "Notification Settings",
   "notifications": "Notifications",
+  "opening_notification": "Opening notification…",
   "push_notifications": "Push Notifications",
   "read": "Read",
   "receiving_push_on_device": "Receiving push notifications on this device",
