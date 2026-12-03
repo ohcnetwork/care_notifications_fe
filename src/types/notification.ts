@@ -4,6 +4,9 @@ export enum ResourceType {
   SERVICE_REQUEST = "service_request",
   ENCOUNTER = "encounter",
   MEDICATION_STOCK = "medication_stock",
+  DELIVERY_ORDER = "delivery_order",
+  REFERRAL = "referral",
+  MEDICATION_REQUEST = "medication_request",
 }
 
 export enum EventType {
@@ -14,8 +17,17 @@ export enum EventType {
   DIAGNOSTIC_REPORT_READY = "diagnostic_report_ready",
   SERVICE_REQUEST_RAISED = "service_request_raised",
   ENCOUNTER_IP_CREATED = "encounter_ip_created",
+  ENCOUNTER_BED_TRANSFERRED = "encounter_bed_transferred",
+  ENCOUNTER_TAG_ADDED = "encounter_tag_added",
   MEDICATION_STOCK_NEAR_EXPIRY = "medication_stock_near_expiry",
   MEDICATION_STOCK_LOW = "medication_stock_low",
+  SUPPLY_DELIVERY_DAMAGED = "supply_delivery_damaged",
+  SUPPLY_DELIVERY_ABANDONED = "supply_delivery_abandoned",
+  DELIVERY_ORDER_ABANDONED = "delivery_order_abandoned",
+  REFERRAL_RAISED = "referral_raised",
+  SERVICE_REQUEST_DUPLICATE = "service_request_duplicate",
+  SERVICE_REQUEST_REPEAT = "service_request_repeat",
+  MEDICATION_REQUEST_DUPLICATE = "medication_request_duplicate",
 }
 
 export interface NotificationRecipient {

@@ -40,6 +40,36 @@ export default function NotificationsPage() {
       label: t("diagnostic_report_ready"),
     },
     { value: EventType.ENCOUNTER_IP_CREATED, label: t("encounter_ip_created") },
+    {
+      value: EventType.ENCOUNTER_BED_TRANSFERRED,
+      label: t("encounter_bed_transferred"),
+    },
+    { value: EventType.ENCOUNTER_TAG_ADDED, label: t("encounter_tag_added") },
+    {
+      value: EventType.SERVICE_REQUEST_DUPLICATE,
+      label: t("service_request_duplicate"),
+    },
+    {
+      value: EventType.SERVICE_REQUEST_REPEAT,
+      label: t("service_request_repeat"),
+    },
+    {
+      value: EventType.MEDICATION_REQUEST_DUPLICATE,
+      label: t("medication_request_duplicate"),
+    },
+    { value: EventType.REFERRAL_RAISED, label: t("referral_raised") },
+    {
+      value: EventType.SUPPLY_DELIVERY_DAMAGED,
+      label: t("supply_delivery_damaged"),
+    },
+    {
+      value: EventType.SUPPLY_DELIVERY_ABANDONED,
+      label: t("supply_delivery_abandoned"),
+    },
+    {
+      value: EventType.DELIVERY_ORDER_ABANDONED,
+      label: t("delivery_order_abandoned"),
+    },
     { value: EventType.MEDICATION_STOCK_LOW, label: t("medication_stock_low") },
     {
       value: EventType.MEDICATION_STOCK_NEAR_EXPIRY,
@@ -57,6 +87,9 @@ export default function NotificationsPage() {
     { value: ResourceType.ENCOUNTER, label: t("encounter") },
     { value: ResourceType.MEDICATION_STOCK, label: t("medication_stock") },
     { value: ResourceType.BOOKING, label: t("booking") },
+    { value: ResourceType.DELIVERY_ORDER, label: t("delivery_order") },
+    { value: ResourceType.REFERRAL, label: t("referral") },
+    { value: ResourceType.MEDICATION_REQUEST, label: t("medication_request") },
   ];
 
   // Extract facilityId from URL: /facility/:facilityId/notifications
