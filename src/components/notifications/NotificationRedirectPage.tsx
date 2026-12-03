@@ -22,25 +22,56 @@ function fallbackPath(notification?: InAppNotification) {
     : "/";
 }
 
+// A push carries `<event_type>:<resource_id>` as its tag, not a notification id.
+function parsePushTag(id: string) {
+  const i = id.lastIndexOf(":");
+  return i > 0
+    ? { eventType: id.slice(0, i), resourceId: id.slice(i + 1) }
+    : null;
+}
+
 /**
  * Target of a push notification click: care_fe's service worker opens
- * `/notifications/<external_id>` in a new tab. Loads the notification, marks
- * it read and replaces this page with the notification's deep link.
+ * `/notifications/<id>` in a new tab, where `id` is a notification id or the
+ * push tag `<event_type>:<resource_id>`. Loads the notification, marks it read
+ * and replaces this page with the notification's deep link.
  */
 export default function NotificationRedirectPage({ id }: { id: string }) {
   const { t } = useTranslation();
   const router = useRouter();
   const markRead = useMarkRead();
   const handled = useRef(false);
+  const tag = parsePushTag(id);
 
-  const { data: notification, isError } = useQuery({
+  const byId = useQuery({
     queryKey: [NOTIFICATIONS_QUERY_KEY, "detail", id],
     queryFn: query(notificationRoutes.getNotification, {
       pathParams: { external_id: id },
       silent: true,
     }),
+    enabled: !tag,
     retry: false,
   });
+
+  const byTag = useQuery({
+    queryKey: [NOTIFICATIONS_QUERY_KEY, "push-tag", id],
+    queryFn: query(notificationRoutes.listNotifications, {
+      queryParams: {
+        event_type: tag?.eventType,
+        resource_id: tag?.resourceId,
+        ordering: "-created_date",
+        limit: 1,
+      },
+      silent: true,
+    }),
+    enabled: !!tag,
+    retry: false,
+  });
+
+  const notification = tag ? byTag.data?.results[0] : byId.data;
+  const isError = tag
+    ? byTag.isError || (byTag.isSuccess && !notification)
+    : byId.isError;
 
   useEffect(() => {
     if (handled.current || (!notification && !isError)) return;
