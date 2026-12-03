@@ -99,12 +99,14 @@ export default function NotificationRedirectPage({ id }: { id: string }) {
   }, [notification, isError, router, markRead]);
 
   return (
-    <div
-      role="status"
-      className="flex h-full min-h-48 items-center justify-center gap-2 text-sm text-gray-500"
-    >
-      <Loader2 className="size-4 animate-spin" aria-hidden />
-      {t("opening_notification")}
+    <div className="care-notifications-fe-container">
+      <div
+        role="status"
+        className="flex h-full min-h-48 items-center justify-center gap-2 text-sm text-muted-foreground"
+      >
+        <Loader2 className="size-4 animate-spin" aria-hidden />
+        {t("opening_notification")}
+      </div>
     </div>
   );
 }

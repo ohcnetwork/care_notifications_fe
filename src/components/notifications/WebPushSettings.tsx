@@ -79,48 +79,42 @@ export function WebPushSettings() {
 
   if (permissionState === "unsupported") {
     return (
-      <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-800 dark:bg-gray-900">
-        <div className="flex items-center gap-3">
-          <MonitorSmartphone className="size-5 text-gray-400" />
-          <div>
-            <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
-              {t("push_notifications")}
-            </p>
-            <p className="text-xs text-gray-500">
-              {t("not_supported_in_browser")}
-            </p>
-          </div>
+      <div className="flex items-center gap-3 rounded-lg border border-border bg-muted/50 p-4">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-muted">
+          <MonitorSmartphone className="size-5 text-muted-foreground" />
+        </span>
+        <div>
+          <p className="text-sm font-medium">{t("push_notifications")}</p>
+          <p className="text-sm text-muted-foreground">
+            {t("not_supported_in_browser")}
+          </p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-950">
-      <div className="flex items-center justify-between">
+    <div className="rounded-lg border border-border bg-card p-4 text-card-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div
+          <span
             className={cn(
-              "flex size-10 items-center justify-center rounded-full",
-              isSubscribed
-                ? "bg-green-100 dark:bg-green-900"
-                : "bg-gray-100 dark:bg-gray-800",
+              "flex size-10 shrink-0 items-center justify-center rounded-md",
+              isSubscribed ? "bg-green-100 dark:bg-green-950" : "bg-muted",
             )}
           >
             <BellRing
               className={cn(
                 "size-5",
                 isSubscribed
-                  ? "text-green-600 dark:text-green-400"
-                  : "text-gray-500",
+                  ? "text-green-700 dark:text-green-400"
+                  : "text-muted-foreground",
               )}
             />
-          </div>
+          </span>
           <div>
-            <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
-              {t("push_notifications")}
-            </p>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
+            <p className="text-sm font-medium">{t("push_notifications")}</p>
+            <p className="text-sm text-muted-foreground">
               {isSubscribed
                 ? t("receiving_push_on_device")
                 : permissionState === "denied"
@@ -137,18 +131,16 @@ export function WebPushSettings() {
             disabled={isToggling}
             onClick={isSubscribed ? handleDisable : handleEnable}
           >
-            {isToggling && <Loader2 className="mr-1 size-3 animate-spin" />}
+            {isToggling && <Loader2 className="size-3 animate-spin" />}
             {isSubscribed ? t("disable") : t("enable")}
           </Button>
         )}
       </div>
 
       {subscriptions && subscriptions.results.length > 0 && (
-        <div className="mt-3 border-t border-gray-100 pt-3 dark:border-gray-800">
-          <p className="mb-1 text-xs font-medium text-gray-500">
-            {t("active_devices", { count: subscriptions.results.length })}
-          </p>
-        </div>
+        <p className="mt-3 border-t border-border pt-3 text-xs text-muted-foreground">
+          {t("active_devices", { count: subscriptions.results.length })}
+        </p>
       )}
     </div>
   );

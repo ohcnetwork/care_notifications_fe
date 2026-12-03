@@ -12,6 +12,9 @@ export interface NotificationTarget {
   payload?: Record<string, string>;
 }
 
+export type NotificationTone =
+  "info" | "success" | "warning" | "danger" | "neutral";
+
 /**
  * A handler contributed by a plugin for one `resource_type`.
  */
@@ -31,6 +34,10 @@ export interface NotificationHandler {
   defaultIcon?: ReactNode;
   /** i18n key for the resource label. Defaults to the resourceType itself. */
   label?: string;
+  /** Badge colour keyed by `event_type`. */
+  tones?: Record<string, NotificationTone>;
+  /** Badge colour when no event-specific tone matches. Defaults to "info". */
+  defaultTone?: NotificationTone;
 }
 
 const registry = new Map<string, NotificationHandler>();
@@ -108,6 +115,13 @@ export function resolveNotificationIcon(n: NotificationTarget): ReactNode {
     handler.defaultIcon ??
     null
   );
+}
+
+export function resolveNotificationTone(
+  n: NotificationTarget,
+): NotificationTone {
+  const handler = registry.get(n.resource_type);
+  return handler?.tones?.[n.event_type ?? ""] ?? handler?.defaultTone ?? "info";
 }
 
 export function resolveNotificationLabel(resourceType: string): string {
