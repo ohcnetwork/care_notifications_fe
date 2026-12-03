@@ -1,5 +1,5 @@
+import { useLocation } from "@tanstack/react-router";
 import { Bell } from "lucide-react";
-import { usePath } from "raviger";
 
 import { useUnreadCount } from "@/api/useNotifications";
 
@@ -8,8 +8,8 @@ import { useUnreadCount } from "@/api/useNotifications";
  * whenever there are unread notifications.
  */
 export default function NotificationBellIcon() {
-  const path = usePath();
-  const facilityId = path?.match(/\/facility\/([^/]+)/)?.[1];
+  const pathname = useLocation({ select: (l) => l.pathname });
+  const facilityId = pathname.match(/\/facility\/([^/]+)/)?.[1];
 
   const { data: unreadCount = 0 } = useUnreadCount(facilityId);
   const hasUnread = unreadCount > 0;

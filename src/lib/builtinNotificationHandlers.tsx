@@ -29,27 +29,30 @@ import {
 const builtinHandlers: NotificationHandler[] = [
   {
     resourceType: "booking",
+    defaultTone: "info",
+    tones: {
+      [EventType.BOOKING_CONFIRMATION]: "success",
+      [EventType.BOOKING_CANCELLATION]: "danger",
+      [EventType.BOOKING_RESCHEDULE]: "warning",
+    },
     label: "booking",
-    defaultIcon: <Bell className="size-4 text-blue-600" />,
+    defaultIcon: <Bell className="size-4" />,
     icons: {
-      [EventType.BOOKING_CONFIRMATION]: (
-        <CalendarCheck className="size-4 text-green-600" />
-      ),
-      [EventType.BOOKING_CANCELLATION]: (
-        <CalendarX className="size-4 text-red-600" />
-      ),
-      [EventType.BOOKING_RESCHEDULE]: (
-        <CalendarCheck className="size-4 text-yellow-600" />
-      ),
-      [EventType.BOOKING_REMINDER]: <Bell className="size-4 text-blue-600" />,
+      [EventType.BOOKING_CONFIRMATION]: <CalendarCheck className="size-4" />,
+      [EventType.BOOKING_CANCELLATION]: <CalendarX className="size-4" />,
+      [EventType.BOOKING_RESCHEDULE]: <CalendarCheck className="size-4" />,
+      [EventType.BOOKING_REMINDER]: <Bell className="size-4" />,
     },
   },
   {
     resourceType: "encounter",
+    tones: {
+      [EventType.ENCOUNTER_TAG_ADDED]: "danger",
+    },
     label: "encounter",
-    defaultIcon: <Hospital className="size-4 text-purple-600" />,
+    defaultIcon: <Hospital className="size-4" />,
     icons: {
-      [EventType.ENCOUNTER_TAG_ADDED]: <Tag className="size-4 text-red-600" />,
+      [EventType.ENCOUNTER_TAG_ADDED]: <Tag className="size-4" />,
     },
     path: ({ facility_id, resource_id, payload }) =>
       facility_id && payload?.patient_id
@@ -58,15 +61,15 @@ const builtinHandlers: NotificationHandler[] = [
   },
   {
     resourceType: "service_request",
+    tones: {
+      [EventType.SERVICE_REQUEST_DUPLICATE]: "warning",
+      [EventType.SERVICE_REQUEST_REPEAT]: "warning",
+    },
     label: "service_request",
-    defaultIcon: <ClipboardList className="size-4 text-blue-600" />,
+    defaultIcon: <ClipboardList className="size-4" />,
     icons: {
-      [EventType.SERVICE_REQUEST_DUPLICATE]: (
-        <Copy className="size-4 text-orange-600" />
-      ),
-      [EventType.SERVICE_REQUEST_REPEAT]: (
-        <Copy className="size-4 text-yellow-600" />
-      ),
+      [EventType.SERVICE_REQUEST_DUPLICATE]: <Copy className="size-4" />,
+      [EventType.SERVICE_REQUEST_REPEAT]: <Copy className="size-4" />,
     },
     path: ({ facility_id, resource_id }) =>
       facility_id
@@ -75,8 +78,9 @@ const builtinHandlers: NotificationHandler[] = [
   },
   {
     resourceType: "diagnostic_report",
+    defaultTone: "success",
     label: "diagnostic_report",
-    defaultIcon: <FlaskConical className="size-4 text-green-600" />,
+    defaultIcon: <FlaskConical className="size-4" />,
     path: ({ facility_id, resource_id, payload }) =>
       facility_id && payload?.patient_id
         ? `/facility/${facility_id}/patient/${payload.patient_id}/diagnostic_reports/${resource_id}`
@@ -84,14 +88,14 @@ const builtinHandlers: NotificationHandler[] = [
   },
   {
     resourceType: "medication_stock",
+    tones: {
+      [EventType.MEDICATION_STOCK_LOW]: "danger",
+      [EventType.MEDICATION_STOCK_NEAR_EXPIRY]: "warning",
+    },
     label: "medication_stock",
     icons: {
-      [EventType.MEDICATION_STOCK_LOW]: (
-        <PackageOpen className="size-4 text-red-600" />
-      ),
-      [EventType.MEDICATION_STOCK_NEAR_EXPIRY]: (
-        <Timer className="size-4 text-orange-600" />
-      ),
+      [EventType.MEDICATION_STOCK_LOW]: <PackageOpen className="size-4" />,
+      [EventType.MEDICATION_STOCK_NEAR_EXPIRY]: <Timer className="size-4" />,
     },
     path: ({ facility_id, payload }) =>
       facility_id && payload?.location_id
@@ -100,12 +104,15 @@ const builtinHandlers: NotificationHandler[] = [
   },
   {
     resourceType: "delivery_order",
+    tones: {
+      [EventType.SUPPLY_DELIVERY_DAMAGED]: "danger",
+      [EventType.SUPPLY_DELIVERY_ABANDONED]: "warning",
+      [EventType.DELIVERY_ORDER_ABANDONED]: "warning",
+    },
     label: "delivery_order",
-    defaultIcon: <Truck className="size-4 text-blue-600" />,
+    defaultIcon: <Truck className="size-4" />,
     icons: {
-      [EventType.SUPPLY_DELIVERY_DAMAGED]: (
-        <PackageX className="size-4 text-red-600" />
-      ),
+      [EventType.SUPPLY_DELIVERY_DAMAGED]: <PackageX className="size-4" />,
     },
     path: ({ facility_id, resource_id, payload }) => {
       if (!facility_id || !payload?.location_id) return null;
@@ -118,13 +125,16 @@ const builtinHandlers: NotificationHandler[] = [
   {
     resourceType: "referral",
     label: "referral",
-    defaultIcon: <Send className="size-4 text-blue-600" />,
+    defaultIcon: <Send className="size-4" />,
     path: ({ resource_id }) => `/referrals/${resource_id}`,
   },
   {
     resourceType: "medication_request",
+    tones: {
+      [EventType.MEDICATION_REQUEST_DUPLICATE]: "warning",
+    },
     label: "medication_request",
-    defaultIcon: <Pill className="size-4 text-orange-600" />,
+    defaultIcon: <Pill className="size-4" />,
     path: ({ facility_id, payload }) =>
       facility_id && payload?.patient_id && payload?.encounter_id
         ? `/facility/${facility_id}/patient/${payload.patient_id}/encounter/${payload.encounter_id}/medicines`
