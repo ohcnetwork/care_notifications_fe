@@ -50,6 +50,23 @@ npm run build
 
 The output is written to `dist/` with `remoteEntry.js` as the module federation entry point.
 
+## Install from the CARE App Store
+
+The App Store package installs the notifications frontend only. It needs the
+[care_notifications_be](https://github.com/ohcnetwork/care_notifications_be/)
+backend plugin in your CARE backend, with its web push settings set
+(`WEBPUSH_VAPID_PUBLIC_KEY`, `WEBPUSH_VAPID_PRIVATE_KEY`,
+`WEBPUSH_VAPID_ADMIN_EMAIL`).
+
+1. Install and enable `care_notifications_be`, then run its migrations.
+2. Check that `GET /api/care_notifications/healthz` returns `{"ok": true}`.
+   The App Store uses this as the backend health check.
+3. Install **CARE Notifications** from the CARE App Store.
+
+The package is described by [`care.json`](./care.json) and built from the branch
+in [`care-package.lock`](./care-package.lock). `NOTIFICATION_POLL_INTERVAL_IN_SEC`
+in its `frontend.config` sets how often the inbox refreshes (default 30).
+
 ## Available Scripts
 
 | Script | Description |

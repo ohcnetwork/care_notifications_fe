@@ -1,0 +1,23 @@
+{
+  "id": "care-notifications",
+  "name": "CARE Notifications",
+  "description": "In-app notifications and browser web push for CARE. Clinicians get an inbox for service requests, diagnostic reports, admissions, bed moves, stock alerts, referrals and appointments, with deep links into the right page and push alerts when CARE is not open.",
+  "publisher": "ohcnetwork",
+  "license": "MIT",
+  "icon": "https://care-3-1.care-notifications-fe.pages.dev/assets/icon.svg",
+  "categories": ["notifications", "productivity"],
+
+  "frontend": {
+    "url": "https://care-3-1.care-notifications-fe.pages.dev/assets/remoteEntry.js",
+    "name": "care_notifications_fe",
+    "plug": "care_notifications_fe",
+
+    "config": {
+      "NOTIFICATION_POLL_INTERVAL_IN_SEC": "30"
+    }
+  },
+
+  "backend": {
+    "healthCheck": "/api/care_notifications/healthz"
+  }
+}
