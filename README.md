@@ -15,9 +15,12 @@ A CARE frontend plugin that provides in-app notifications and web push notificat
 | --- | --- |
 | Bookings | Confirmation, Reminder, Cancellation, Reschedule |
 | Diagnostics | Report Ready |
-| Service Requests | Raised |
-| Encounters | IP Created |
+| Service Requests | Raised, Duplicate, Repeat |
+| Encounters | IP Created, Bed Transferred, Tagged, Added to Care Team, Primary Practitioner Changed, Discharged |
 | Medication Stock | Near Expiry, Low Stock |
+| Medication Requests | Duplicate Prescription |
+| Deliveries | Supply Delivery Damaged / Abandoned, Delivery Order Abandoned |
+| Referrals | Raised |
 
 ## Getting Started
 
