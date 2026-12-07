@@ -6,6 +6,7 @@ import {
   Copy,
   FlaskConical,
   Hospital,
+  LogOut,
   PackageOpen,
   PackageX,
   Pill,
@@ -13,6 +14,8 @@ import {
   Tag,
   Timer,
   Truck,
+  UserCheck,
+  UserPlus,
 } from "lucide-react";
 
 import { EventType } from "@/types/notification";
@@ -48,11 +51,15 @@ const builtinHandlers: NotificationHandler[] = [
     resourceType: "encounter",
     tones: {
       [EventType.ENCOUNTER_TAG_ADDED]: "danger",
+      [EventType.ENCOUNTER_DISCHARGED]: "success",
     },
     label: "encounter",
     defaultIcon: <Hospital className="size-4" />,
     icons: {
       [EventType.ENCOUNTER_TAG_ADDED]: <Tag className="size-4" />,
+      [EventType.ENCOUNTER_CARE_TEAM_ADDED]: <UserPlus className="size-4" />,
+      [EventType.ENCOUNTER_PRIMARY_CHANGED]: <UserCheck className="size-4" />,
+      [EventType.ENCOUNTER_DISCHARGED]: <LogOut className="size-4" />,
     },
     path: ({ facility_id, resource_id, payload }) =>
       facility_id && payload?.patient_id

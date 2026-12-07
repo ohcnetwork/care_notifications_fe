@@ -66,6 +66,18 @@ export default function NotificationsPage() {
     },
     { value: EventType.ENCOUNTER_TAG_ADDED, label: t("encounter_tag_added") },
     {
+      value: EventType.ENCOUNTER_CARE_TEAM_ADDED,
+      label: t("encounter_care_team_added"),
+    },
+    {
+      value: EventType.ENCOUNTER_PRIMARY_CHANGED,
+      label: t("encounter_primary_changed"),
+    },
+    {
+      value: EventType.ENCOUNTER_DISCHARGED,
+      label: t("encounter_discharged"),
+    },
+    {
       value: EventType.MEDICATION_REQUEST_DUPLICATE,
       label: t("medication_request_duplicate"),
     },
