@@ -18,7 +18,7 @@ A CARE frontend plugin that provides in-app notifications and web push notificat
 | Service Requests | Raised, Duplicate, Repeat |
 | Encounters | IP Created, Bed Transferred, Tagged, Added to Care Team, Primary Practitioner Changed, Discharged |
 | Medication Stock | Near Expiry, Low Stock |
-| Medication Requests | Duplicate Prescription |
+| Medication Requests | Duplicate Prescription, High-Risk Medicine |
 | Deliveries | Supply Delivery Damaged / Abandoned, Delivery Order Abandoned |
 | Referrals | Raised |
 

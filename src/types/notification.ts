@@ -31,6 +31,7 @@ export enum EventType {
   SERVICE_REQUEST_DUPLICATE = "service_request_duplicate",
   SERVICE_REQUEST_REPEAT = "service_request_repeat",
   MEDICATION_REQUEST_DUPLICATE = "medication_request_duplicate",
+  MEDICATION_REQUEST_HIGH_RISK = "medication_request_high_risk",
 }
 
 export interface NotificationRecipient {

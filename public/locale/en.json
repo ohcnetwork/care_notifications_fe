@@ -37,6 +37,7 @@
   "mark_unread": "Mark unread",
   "medication_request": "Medication Request",
   "medication_request_duplicate": "Duplicate Prescription",
+  "medication_request_high_risk": "High-Risk Medicine",
   "medication_stock": "Medication Stock",
   "medication_stock_low": "Low Stock",
   "medication_stock_near_expiry": "Near Expiry",

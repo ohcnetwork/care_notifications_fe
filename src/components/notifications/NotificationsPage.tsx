@@ -81,6 +81,10 @@ export default function NotificationsPage() {
       value: EventType.MEDICATION_REQUEST_DUPLICATE,
       label: t("medication_request_duplicate"),
     },
+    {
+      value: EventType.MEDICATION_REQUEST_HIGH_RISK,
+      label: t("medication_request_high_risk"),
+    },
     { value: EventType.REFERRAL_RAISED, label: t("referral_raised") },
     {
       value: EventType.SUPPLY_DELIVERY_DAMAGED,
