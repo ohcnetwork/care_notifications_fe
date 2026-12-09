@@ -11,6 +11,7 @@ import {
   PackageX,
   Pill,
   Send,
+  ShieldAlert,
   Tag,
   Timer,
   Truck,
@@ -139,9 +140,15 @@ const builtinHandlers: NotificationHandler[] = [
     resourceType: "medication_request",
     tones: {
       [EventType.MEDICATION_REQUEST_DUPLICATE]: "warning",
+      [EventType.MEDICATION_REQUEST_HIGH_RISK]: "danger",
     },
     label: "medication_request",
     defaultIcon: <Pill className="size-4" />,
+    icons: {
+      [EventType.MEDICATION_REQUEST_HIGH_RISK]: (
+        <ShieldAlert className="size-4" />
+      ),
+    },
     path: ({ facility_id, payload }) =>
       facility_id && payload?.patient_id && payload?.encounter_id
         ? `/facility/${facility_id}/patient/${payload.patient_id}/encounter/${payload.encounter_id}/medicines`
