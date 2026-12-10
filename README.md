@@ -21,6 +21,7 @@ A CARE frontend plugin that provides in-app notifications and web push notificat
 | Medication Requests | Duplicate Prescription, High-Risk Medicine |
 | Deliveries | Supply Delivery Damaged / Abandoned, Delivery Order Abandoned |
 | Referrals | Raised |
+| Detected Issues | Issue Detected |
 
 ## Getting Started
 
