@@ -14,6 +14,7 @@ import {
   ShieldAlert,
   Tag,
   Timer,
+  TriangleAlert,
   Truck,
   UserCheck,
   UserPlus,
@@ -152,6 +153,16 @@ const builtinHandlers: NotificationHandler[] = [
     path: ({ facility_id, payload }) =>
       facility_id && payload?.patient_id && payload?.encounter_id
         ? `/facility/${facility_id}/patient/${payload.patient_id}/encounter/${payload.encounter_id}/medicines`
+        : null,
+  },
+  {
+    resourceType: "detected_issue",
+    defaultTone: "warning",
+    label: "detected_issue",
+    defaultIcon: <TriangleAlert className="size-4" />,
+    path: ({ facility_id, resource_id, payload }) =>
+      facility_id && payload?.patient_id && payload?.encounter_id
+        ? `/facility/${facility_id}/patient/${payload.patient_id}/encounter/${payload.encounter_id}/detected_issues?issue=${resource_id}`
         : null,
   },
 ];

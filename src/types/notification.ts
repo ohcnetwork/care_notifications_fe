@@ -7,6 +7,7 @@ export enum ResourceType {
   DELIVERY_ORDER = "delivery_order",
   REFERRAL = "referral",
   MEDICATION_REQUEST = "medication_request",
+  DETECTED_ISSUE = "detected_issue",
 }
 
 export enum EventType {
@@ -32,6 +33,7 @@ export enum EventType {
   SERVICE_REQUEST_REPEAT = "service_request_repeat",
   MEDICATION_REQUEST_DUPLICATE = "medication_request_duplicate",
   MEDICATION_REQUEST_HIGH_RISK = "medication_request_high_risk",
+  DETECTED_ISSUE_ADDED = "detected_issue_added",
 }
 
 export interface NotificationRecipient {

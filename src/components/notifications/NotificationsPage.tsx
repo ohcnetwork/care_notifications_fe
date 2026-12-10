@@ -85,6 +85,7 @@ export default function NotificationsPage() {
       value: EventType.MEDICATION_REQUEST_HIGH_RISK,
       label: t("medication_request_high_risk"),
     },
+    { value: EventType.DETECTED_ISSUE_ADDED, label: t("detected_issue_added") },
     { value: EventType.REFERRAL_RAISED, label: t("referral_raised") },
     {
       value: EventType.SUPPLY_DELIVERY_DAMAGED,
@@ -117,6 +118,7 @@ export default function NotificationsPage() {
     { value: ResourceType.MEDICATION_REQUEST, label: t("medication_request") },
     { value: ResourceType.DELIVERY_ORDER, label: t("delivery_order") },
     { value: ResourceType.REFERRAL, label: t("referral") },
+    { value: ResourceType.DETECTED_ISSUE, label: t("detected_issue") },
     { value: ResourceType.BOOKING, label: t("booking") },
   ];
 
