@@ -73,17 +73,24 @@ const builtinHandlers: NotificationHandler[] = [
     tones: {
       [EventType.SERVICE_REQUEST_DUPLICATE]: "warning",
       [EventType.SERVICE_REQUEST_REPEAT]: "warning",
+      [EventType.SERVICE_REQUEST_RESULT_ABNORMAL]: "danger",
     },
     label: "service_request",
     defaultIcon: <ClipboardList className="size-4" />,
     icons: {
       [EventType.SERVICE_REQUEST_DUPLICATE]: <Copy className="size-4" />,
       [EventType.SERVICE_REQUEST_REPEAT]: <Copy className="size-4" />,
+      [EventType.SERVICE_REQUEST_RESULT_ABNORMAL]: (
+        <TriangleAlert className="size-4" />
+      ),
     },
-    path: ({ facility_id, resource_id }) =>
-      facility_id
-        ? `/facility/${facility_id}/service_requests/${resource_id}`
-        : null,
+    path: ({ facility_id, resource_id, payload }) => {
+      if (!facility_id) return null;
+      // Abnormal-result alerts open the report that holds the flagged values.
+      if (payload?.patient_id && payload?.diagnostic_report_id)
+        return `/facility/${facility_id}/patient/${payload.patient_id}/diagnostic_reports/${payload.diagnostic_report_id}`;
+      return `/facility/${facility_id}/service_requests/${resource_id}`;
+    },
   },
   {
     resourceType: "diagnostic_report",

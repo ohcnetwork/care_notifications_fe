@@ -64,6 +64,7 @@
   "service_request_duplicate": "Duplicate Request",
   "service_request_raised": "Service Request Raised",
   "service_request_repeat": "Repeat Request",
+  "service_request_result_abnormal": "Abnormal Result",
   "showing_count": "Showing {{count}} of {{total}} notifications",
   "supply_delivery_abandoned": "Delivery Abandoned",
   "supply_delivery_damaged": "Damaged Stock",

@@ -56,6 +56,10 @@ export default function NotificationsPage() {
       label: t("service_request_repeat"),
     },
     {
+      value: EventType.SERVICE_REQUEST_RESULT_ABNORMAL,
+      label: t("service_request_result_abnormal"),
+    },
+    {
       value: EventType.DIAGNOSTIC_REPORT_READY,
       label: t("diagnostic_report_ready"),
     },
