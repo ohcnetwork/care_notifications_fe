@@ -31,6 +31,7 @@ export enum EventType {
   REFERRAL_RAISED = "referral_raised",
   SERVICE_REQUEST_DUPLICATE = "service_request_duplicate",
   SERVICE_REQUEST_REPEAT = "service_request_repeat",
+  SERVICE_REQUEST_RESULT_ABNORMAL = "service_request_result_abnormal",
   MEDICATION_REQUEST_DUPLICATE = "medication_request_duplicate",
   MEDICATION_REQUEST_HIGH_RISK = "medication_request_high_risk",
   DETECTED_ISSUE_ADDED = "detected_issue_added",
